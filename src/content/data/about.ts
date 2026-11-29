@@ -4,31 +4,31 @@ export const aboutContent: AboutData = {
   metrics: [
     {
       id: 'metric-1',
-      value: '-90.7%',
-      label: '번들 & 로딩 최적화',
-      iconName: 'Lighthouse',
-      description: 'Recharts 청크 6분할과 비동기 CSS 파이프라인으로 메인 번들 947kB를 88kB로 압축하고 Lighthouse 98점을 달성했습니다.'
+      value: 'Full-Stack',
+      label: '크로스 디바이스 풀스택 대시보드 구현',
+      iconName: 'Layers',
+      description: 'React SPA · Expo 모바일 앱 · NestJS · PostgreSQL 전 구간 구축'
     },
     {
       id: 'metric-2',
-      value: '< 100ms',
-      label: '비동기 체감 응답',
-      iconName: 'Zap',
-      description: '무거운 AI 연산과 정량 추천을 분리한 비동기 투트랙 설계와 SWR 캐시로 체감 지연 시간을 97% 단축했습니다.'
+      value: '-90.7%',
+      label: '번들 & 렌더링 최적화',
+      iconName: 'Lighthouse',
+      description: '청크 분할·비동기 CSS 적용 (947kB → 88kB, Lighthouse 96~98점)'
     },
     {
       id: 'metric-3',
-      value: '410+',
-      label: '전사 테스트 스위트',
-      iconName: 'ShieldCheck',
-      description: 'Vitest 기반 단위·통합 410개 전수 통과로 회귀 버그를 사전에 차단하고 안전한 리팩토링 환경을 구축했습니다.'
+      value: '< 100ms',
+      label: '초기 응답 및 장애 폴백',
+      iconName: 'Zap',
+      description: '정량·AI 투트랙 분리 및 다단계 폴백 (FCP 단축 · 외부 장애 대응)'
     },
     {
       id: 'metric-4',
-      value: 'Full-Stack',
-      label: '풀스택 아키텍처',
-      iconName: 'Layers',
-      description: 'React 19 SPA부터 NestJS 백엔드, PostgreSQL DB, Expo 모바일 앱까지 전 구간 아키텍처를 직접 완성했습니다.'
+      value: '80~92%',
+      label: '도메인 분리 설계 & 테스트·CI',
+      iconName: 'ShieldCheck',
+      description: '작업 지침으로 AI 역할을 분담하고 공용 타입(SSOT)·자동화 테스트로 검증'
     }
   ],
   techStackCategories: [
@@ -38,7 +38,7 @@ export const aboutContent: AboutData = {
         '*TypeScript',
         '*React 19',
         '*Next.js (App Router)',
-        '*TanStack Query',
+        'TanStack Query',
         '*Tailwind CSS v4',
         '*Redux Toolkit',
         '*Zustand',
@@ -56,30 +56,29 @@ export const aboutContent: AboutData = {
         '*Supabase (Edge Functions)',
         '*PostgreSQL',
         'MySQL',
-        'Prisma',
+        '*Prisma',
         'Drizzle ORM',
-        'REST API',
+        '*REST API',
         'Cheerio (Web Crawling)'
       ]
     },
     {
-      categoryName: 'AI & Architecture Strategy',
+      categoryName: 'AI & Architecture',
       skills: [
         '*Gemini API',
-        '*Prompt Engineering',
-        '*Multi-stage Fallback',
-        '*Two-Track Async Pattern',
-        'Harness Engineering'
+        '다단계 장애 폴백',
+        '정량·LLM 비동기 투트랙 설계',
+        '지침(하네스) 기반 AI 코드 품질 검증'
       ]
     },
     {
       categoryName: 'DevOps & Testing',
       skills: [
-        '*Turborepo (SSOT)',
+        'Turborepo (SSOT)',
         '*Vitest',
         '*React Testing Library',
-        'Docker & Docker Compose',
-        'GitHub Actions CI/CD',
+        '*Docker & Docker Compose',
+        '*GitHub Actions CI/CD',
         'Git',
         'Figma'
       ]
@@ -88,25 +87,30 @@ export const aboutContent: AboutData = {
 } satisfies AboutData;
 
 export const SKILL_PROJECT_MAP: Record<string, { project: string; metric: string }> = {
-  'TypeScript': { project: 'Boim / YOGI / DoorFrame / SpellBook', metric: '@boim/shared-types 및 packages/shared-types 기반 SSOT 구축 및 런타임 타입 결함 원천 차단' },
-  'React 19': { project: 'Boim / SpellBook / Portfolio', metric: 'Next.js App Router 연동, 3열 SPA 캘린더 대시보드 및 최신 훅 비동기 상태 관리' },
-  'Next.js (App Router)': { project: 'YOGI / SpellBook', metric: '동적 메타데이터 생성으로 Lighthouse SEO 100점 달성' },
-  'Tailwind CSS v4': { project: '전체 프로젝트', metric: '100% CSS 테마 변수 기반 다크/라이트 모드 무결점 대응' },
-  'Redux Toolkit': { project: 'DoorFrame', metric: '초기 선언 단계 로컬 캐시 동기 주입 & 30분 수명 주기 SWR 패턴' },
-  'Zustand': { project: 'Boim / SaveIT', metric: '하이브리드 세션 스토리지 어댑터 및 도메인별 상태 슬라이스 분리' },
-  'Vite': { project: 'Boim / DoorFrame / Portfolio', metric: 'manualChunks 6분할 및 메인 번들 90.7% 감축(947kB → 88kB), Lighthouse 96점' },
-  'Framer Motion': { project: 'SpellBook / Portfolio', metric: '3D 페이지 플립 시퀀스 동기화 및 부드러운 스크롤 인터랙션' },
-  'NestJS': { project: 'Boim / YOGI', metric: '@nestjs/schedule 자정 크론 알림 배치 및 ParseUUIDPipe 비정상 파라미터 유입 차단' },
-  'Supabase (Edge Functions)': { project: 'DoorFrame', metric: '서버리스 프록시를 통한 민감 API 키 격리 및 2차 폴백 파이프라인' },
-  'PostgreSQL': { project: 'Boim / YOGI', metric: 'Prisma ORM 기반 스키마 모델링 및 요금제 정량 가중치 쿼리 인덱싱' },
-  'Gemini API': { project: 'Boim / YOGI / SaveIT', metric: '규칙 기반 2단계 무중단 하이브리드 진단 및 금융 소비 피드백 파이프라인' },
-  'Two-Track Async Pattern': { project: 'YOGI', metric: '100ms 정량 추천 선행 렌더링 + AI 추론 비동기 스켈레톤 분리' },
-  'Multi-stage Fallback': { project: 'Boim / DoorFrame / YOGI', metric: 'Gemini AI 장애 시 RuleBasedDiagnosisEngine 100% 무중단 폴백' },
-  'Turborepo (SSOT)': { project: 'Boim / YOGI', metric: 'pnpm 모노레포 공용 패키지로 프론트-백엔드 간 DTO 불일치 원천 차단' },
-  'Vitest': { project: 'Boim (211개) / YOGI (89개) / DoorFrame (120+) / Portfolio (43개)', metric: '전사 TDD 단위 테스트 스위트 구축 및 엣지 케이스 회귀 결함 사전 방어' },
-  'React Testing Library': { project: 'Boim / YOGI / DoorFrame / Portfolio', metric: '사용자 인터랙션 및 모달 접근성(WAI-ARIA) 전수 검증' },
-  'Docker & Docker Compose': { project: 'Boim / SpellBook / YOGI', metric: 'Nginx 1.27 Alpine + NestJS + PostgreSQL 컨테이너 격리망 구축' },
-  'GitHub Actions CI/CD': { project: 'Boim / Portfolio / YOGI', metric: 'Lint -> Test -> Build 전수 통과 시 무결점 자동 배포 파이프라인' },
-  'Expo (React Native)': { project: 'Boim', metric: 'SDK 58 기반 expo-camera 무수동(Zero-click) 뷰파인더 오토 스캐너 및 네이티브 앱 연동' },
-  'TanStack Query': { project: 'Boim', metric: 'Factory Query Key 및 낙관적 업데이트 기반 서버 상태 분리' },
+  'TypeScript': { project: 'Boim / YOGI / DoorFrame / SpellBook / SaveIT', metric: '모노레포 공용 타입 패키지로 FE-BE 간 DTO를 동기화해 타입 불일치 오류를 컴파일 단계에서 방지' },
+  'React 19': { project: 'Boim / SpellBook / Portfolio', metric: '3열 SPA 캘린더 대시보드 설계 및 청크 7분할·지연 로딩(React.lazy) 적용' },
+  'Next.js (App Router)': { project: 'YOGI / SpellBook', metric: '코드 문서마다 메타데이터와 sitemap·robots를 설정해 Lighthouse SEO 100점 기록' },
+  'Tailwind CSS v4': { project: 'DoorFrame / SpellBook / Portfolio', metric: 'CSS 테마 변수 기반 다크/라이트 모드 대응 및 반응형 레이아웃 설계' },
+  'Redux Toolkit': { project: 'DoorFrame', metric: '새 탭 진입 시 로컬 캐시를 Redux 초기 상태에 적용하고 유효 시간을 30분으로 두어 스켈레톤 노출 최소화' },
+  'Zustand': { project: 'Boim / SaveIT', metric: 'localStorage/sessionStorage 동적 분기 하이브리드 스토리지 및 도메인별 상태 분리' },
+  'Vite': { project: 'Boim / DoorFrame / Portfolio', metric: '벤더 청크 7분할 및 비동기 CSS 로딩으로 메인 번들 90.7% 감축(947kB → 88kB), Lighthouse 96~98점 달성' },
+  'Framer Motion': { project: 'DoorFrame / SpellBook / Portfolio', metric: '마법서 컨셉의 책장 넘김 애니메이션 및 가림막 레이어 페이드아웃 타이밍 제어' },
+  'NestJS': { project: 'Boim / YOGI', metric: '정량·AI 투트랙 분리, KST 자정 알림 배치 및 UUID 형식 검증 파이프라인 구축' },
+  'Supabase (Edge Functions)': { project: 'DoorFrame', metric: '보안 프록시와 날씨 2차 폴백 구조를 만들어 API 키 노출과 기상청 API 장애에 대응' },
+  'PostgreSQL': { project: 'Boim / YOGI', metric: 'Prisma ORM 연동 관계형 데이터베이스 스키마 모델링 및 정량 추천 쿼리 처리' },
+  'Prisma': { project: 'Boim / YOGI', metric: 'NestJS·PostgreSQL 기반 타입 안전 ORM 스키마 설계 및 마이그레이션 관리' },
+  'Drizzle ORM': { project: 'SpellBook', metric: 'MySQL 기반 경량 타입 안전 쿼리 빌더 및 스니펫 아카이빙 스키마 연동' },
+  'REST API': { project: 'Boim / YOGI / SaveIT / Crypto.com', metric: '프론트-백엔드 API 응답 필드 규격 조율 및 10초 타임아웃·재시도 에러 핸들링 적용' },
+  'Cheerio (Web Crawling)': { project: 'YOGI', metric: '우체국 공공데이터 API에 누락된 신청 URL을 일배치 크롤링으로 매칭해 가입 페이지 바로 연결' },
+  'Gemini API': { project: 'Boim / YOGI / DoorFrame / SaveIT', metric: '3단계 하이브리드 보장 진단, Top 3 JSON 스키마 고정 추천 사유 생성, AI 뉴스 요약 및 금융 피드백' },
+  '다단계 장애 폴백': { project: 'Boim / YOGI / DoorFrame', metric: '최신 모델 → 하위 모델 재시도 → 자체 규칙 엔진 자동 전환 및 기상청 API 2차 폴백' },
+  '정량·LLM 비동기 투트랙 설계': { project: 'YOGI', metric: 'Track 1 정량 선별(100ms 내외 즉시 렌더링)과 Track 2 LLM 추천 사유를 비동기로 분리해 화면 멈춤 방지' },
+  '지침(하네스) 기반 AI 코드 품질 검증': { project: 'Boim / YOGI / DoorFrame / Portfolio', metric: '작업 지침으로 AI 역할을 분담하고 공용 타입(SSOT)·자동화 테스트로 품질 관리' },
+  'Turborepo (SSOT)': { project: 'Boim / YOGI', metric: '공용 패키지 분리로 FE-BE 간 DTO를 동기화해 연동 오류를 컴파일 단계에서 방지' },
+  'Vitest': { project: 'Boim / YOGI / DoorFrame / SpellBook / Portfolio', metric: '도메인 분리 설계 및 80~92% 테스트 커버리지·CI 자동화 검증' },
+  'React Testing Library': { project: 'Boim / YOGI / DoorFrame / Portfolio', metric: '컴포넌트 렌더링 및 사용자 인터랙션·접근성 자동화 단위 테스트 검증' },
+  'Docker & Docker Compose': { project: 'Boim / SpellBook / YOGI', metric: '컨테이너 기반 로컬·배포 데이터베이스 및 애플리케이션 실행 환경 구성' },
+  'GitHub Actions CI/CD': { project: 'Boim / YOGI / Portfolio', metric: 'Lint · Test · Build 자동화 검증 및 무결점 배포 파이프라인 운영' },
+  'Expo (React Native)': { project: 'Boim', metric: '모바일 증권 스캔 화면에서 문서 흔들림이 멈추면 자동 촬영하고 OCR로 등록 폼 원클릭 자동 입력 구현' },
+  'TanStack Query': { project: 'Boim', metric: '서버 상태 캐싱 및 캘린더·차트·슬라이딩 패널 데이터 동기화' }
 };
