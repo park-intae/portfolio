@@ -14,7 +14,7 @@ export const aboutContent: AboutData = {
       value: '-90.7%',
       label: '번들 & 렌더링 최적화',
       iconName: 'Lighthouse',
-      description: '청크 분할·비동기 CSS 적용 (947kB → 88kB, Lighthouse 96~98점)'
+      description: '청크 분할·비동기 CSS 적용 (947kB → 88kB, Lighthouse 99점)'
     },
     {
       id: 'metric-3',
@@ -26,7 +26,7 @@ export const aboutContent: AboutData = {
     {
       id: 'metric-4',
       value: '80~92%',
-      label: '도메인 분리 설계 & 테스트·CI',
+      label: '지침 기반 AI 분업 & 테스트·CI',
       iconName: 'ShieldCheck',
       description: '작업 지침으로 AI 역할을 분담하고 공용 타입(SSOT)·자동화 테스트로 검증'
     }
@@ -63,12 +63,13 @@ export const aboutContent: AboutData = {
       ]
     },
     {
-      categoryName: 'AI & Architecture',
+      categoryName: 'AI & Architecture Strategy',
       skills: [
         '*Gemini API',
-        '다단계 장애 폴백',
-        '정량·LLM 비동기 투트랙 설계',
-        '지침(하네스) 기반 AI 코드 품질 검증'
+        '*하네스 엔지니어링',
+        '*AI 오케스트레이션',
+        'Multi-stage Fallback',
+        'Two-Track Async Pattern'
       ]
     },
     {
@@ -88,12 +89,12 @@ export const aboutContent: AboutData = {
 
 export const SKILL_PROJECT_MAP: Record<string, { project: string; metric: string }> = {
   'TypeScript': { project: 'Boim / YOGI / DoorFrame / SpellBook / SaveIT', metric: '모노레포 공용 타입 패키지로 FE-BE 간 DTO를 동기화해 타입 불일치 오류를 컴파일 단계에서 방지' },
-  'React 19': { project: 'Boim / SpellBook / Portfolio', metric: '3열 SPA 캘린더 대시보드 설계 및 청크 7분할·지연 로딩(React.lazy) 적용' },
+  'React 19': { project: 'Boim / SpellBook / Portfolio', metric: '3열 SPA 캘린더 대시보드 설계 및 청크 6분할·지연 로딩(React.lazy) 적용' },
   'Next.js (App Router)': { project: 'YOGI / SpellBook', metric: '코드 문서마다 메타데이터와 sitemap·robots를 설정해 Lighthouse SEO 100점 기록' },
   'Tailwind CSS v4': { project: 'DoorFrame / SpellBook / Portfolio', metric: 'CSS 테마 변수 기반 다크/라이트 모드 대응 및 반응형 레이아웃 설계' },
   'Redux Toolkit': { project: 'DoorFrame', metric: '새 탭 진입 시 로컬 캐시를 Redux 초기 상태에 적용하고 유효 시간을 30분으로 두어 스켈레톤 노출 최소화' },
-  'Zustand': { project: 'Boim / SaveIT', metric: 'localStorage/sessionStorage 동적 분기 하이브리드 스토리지 및 도메인별 상태 분리' },
-  'Vite': { project: 'Boim / DoorFrame / Portfolio', metric: '벤더 청크 7분할 및 비동기 CSS 로딩으로 메인 번들 90.7% 감축(947kB → 88kB), Lighthouse 96~98점 달성' },
+  'Zustand': { project: 'Boim / SaveIT', metric: 'localStorage/sessionStorage 분기 저장 및 도메인별 상태 분리' },
+  'Vite': { project: 'Boim / DoorFrame / Portfolio', metric: '벤더 청크 6분할 및 비동기 CSS 로딩으로 메인 번들 90.7% 감축(947kB → 88kB), Lighthouse 98~99점 달성' },
   'Framer Motion': { project: 'DoorFrame / SpellBook / Portfolio', metric: '마법서 컨셉의 책장 넘김 애니메이션 및 가림막 레이어 페이드아웃 타이밍 제어' },
   'NestJS': { project: 'Boim / YOGI', metric: '정량·AI 투트랙 분리, KST 자정 알림 배치 및 UUID 형식 검증 파이프라인 구축' },
   'Supabase (Edge Functions)': { project: 'DoorFrame', metric: '보안 프록시와 날씨 2차 폴백 구조를 만들어 API 키 노출과 기상청 API 장애에 대응' },
@@ -103,9 +104,10 @@ export const SKILL_PROJECT_MAP: Record<string, { project: string; metric: string
   'REST API': { project: 'Boim / YOGI / SaveIT / Crypto.com', metric: '프론트-백엔드 API 응답 필드 규격 조율 및 10초 타임아웃·재시도 에러 핸들링 적용' },
   'Cheerio (Web Crawling)': { project: 'YOGI', metric: '우체국 공공데이터 API에 누락된 신청 URL을 일배치 크롤링으로 매칭해 가입 페이지 바로 연결' },
   'Gemini API': { project: 'Boim / YOGI / DoorFrame / SaveIT', metric: '3단계 하이브리드 보장 진단, Top 3 JSON 스키마 고정 추천 사유 생성, AI 뉴스 요약 및 금융 피드백' },
-  '다단계 장애 폴백': { project: 'Boim / YOGI / DoorFrame', metric: '최신 모델 → 하위 모델 재시도 → 자체 규칙 엔진 자동 전환 및 기상청 API 2차 폴백' },
-  '정량·LLM 비동기 투트랙 설계': { project: 'YOGI', metric: 'Track 1 정량 선별(100ms 내외 즉시 렌더링)과 Track 2 LLM 추천 사유를 비동기로 분리해 화면 멈춤 방지' },
-  '지침(하네스) 기반 AI 코드 품질 검증': { project: 'Boim / YOGI / DoorFrame / Portfolio', metric: '작업 지침으로 AI 역할을 분담하고 공용 타입(SSOT)·자동화 테스트로 품질 관리' },
+  '하네스 엔지니어링': { project: 'Boim / YOGI / DoorFrame / Portfolio', metric: '작업 지침으로 AI 역할을 분담하고 공용 타입(SSOT)·자동화 테스트로 품질 관리' },
+  'AI 오케스트레이션': { project: 'Boim / YOGI / Portfolio', metric: '지침 기반 AI 역할 분담·검증 파이프라인 및 다중 에이전트 협업 워크플로우 운영' },
+  'Multi-stage Fallback': { project: 'Boim / YOGI / DoorFrame', metric: 'Google Gemini AI 장애 시 자체 계산 엔진 전환 및 기상청 API 2차 폴백' },
+  'Two-Track Async Pattern': { project: 'YOGI', metric: 'Track 1 정량 선별(100ms 내외 즉시 렌더링)과 Track 2 LLM 추천 사유를 비동기로 분리해 체감 지연 97% 단축' },
   'Turborepo (SSOT)': { project: 'Boim / YOGI', metric: '공용 패키지 분리로 FE-BE 간 DTO를 동기화해 연동 오류를 컴파일 단계에서 방지' },
   'Vitest': { project: 'Boim / YOGI / DoorFrame / SpellBook / Portfolio', metric: '도메인 분리 설계 및 80~92% 테스트 커버리지·CI 자동화 검증' },
   'React Testing Library': { project: 'Boim / YOGI / DoorFrame / Portfolio', metric: '컴포넌트 렌더링 및 사용자 인터랙션·접근성 자동화 단위 테스트 검증' },

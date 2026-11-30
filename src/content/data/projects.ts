@@ -17,25 +17,25 @@ export const projectsContent: ProjectsData = {
       teamType: 'solo',
       contribution: '흩어진 내 보험을 3열 SPA 캘린더 대시보드로 한눈에 관리하고, Gemini AI 보장 진단과 모바일 인앱 OCR 스캔 등록을 제공하는 크로스 플랫폼 서비스입니다.',
       highlights: [
-        '벤더 청크 7분할 및 비동기 CSS 로딩 파이프라인으로 메인 번들 90.7% 감축(947kB → 88kB) 및 Lighthouse 성능 96점 / 접근성·권장사항·SEO 100점 달성',
+        '청크 6분할 및 비동기 CSS 로딩 파이프라인으로 메인 번들 90.7% 감축(947kB → 88kB) 및 Lighthouse 성능 99점 / 접근성·SEO 100점 달성',
         '좌측 네비게이션 · 중앙 월간 캘린더 및 차트 · 우측 슬라이딩 패널로 페이지 이동 없이 단일 화면에서 처리하는 반응형 3열 SPA 레이아웃 설계',
-        '로그인 유지 체크 여부에 따라 localStorage와 sessionStorage를 동적 분기하는 하이브리드 스토리지로 브라우저 종료 시 토큰 유지 주기 제어',
-        '모바일 증권 스캔 화면에서 문서 흔들림이 멈추면 자동 촬영하고, 서버 OCR로 추출해 등록 폼 원클릭 자동 입력 구현',
-        'Google Gemini 동적 모델 탐색 기반 최신 모델 → 하위 모델 재시도 → 자체 규칙 엔진으로 자동 전환되는 3단계 하이브리드 진단 및 KST 자정 알림 배치 구현'
+        '자동 로그인 체크 여부에 따라 localStorage와 sessionStorage를 분기 저장해 공용 PC 보안과 개인 기기 편의성 양립',
+        '모바일 앱 실행 시 뷰파인더 오토 스캐너를 통해 보험 서류를 자동 인식하고, 데이터 입력 및 등록 절차를 간소화',
+        'Google Gemini AI 장애 시 자체 계산 엔진으로 자동 전환해 진단 파이프라인이 중단되지 않도록 설계'
       ],
       metrics: [
         { label: '메인 번들 경량화', value: '947kB → 88kB (-90.7%)' },
-        { label: 'Lighthouse 성능 / 접근성·SEO', value: '96점 / 100점 만점' },
+        { label: 'Lighthouse 성능 / SEO', value: '99점 / 100점 만점' },
         { label: '증권 등록 자동화', value: '7개 수기 입력 → 1회 스캔' }
       ],
       troubleshooting: {
         problem: '초기 메인 번들에 차트와 진단 컴포넌트가 한꺼번에 묶여 있어 초기 진입이 느리고, CSS 렌더링이 456ms 차단됨',
         cause: 'Recharts와 우측 패널 컴포넌트를 엔트리 파일에서 바로 불러오면서 첫 화면에 당장 필요 없는 코드까지 함께 다운로드함',
-        solution: '벤더를 7개 청크로 나누고 차트·AI 리포트는 지연 로딩(React.lazy)으로 분리하며, 비동기 CSS 로딩과 100% 인라인 SVG 랜딩 목업으로 초기 진입 지연 해소'
+        solution: '벤더를 6개로 나누고 차트·AI 리포트는 지연 로딩으로 분리, 랜딩 페이지에 SVG 목업 SSG로 렌더링 지연 최소화'
       },
       optimizationImpact: {
         before: '단일 번들 947kB (456ms 차단)',
-        after: '청크 7분할 · 비동기 CSS 및 인라인 SVG 목업 (88kB)',
+        after: '청크 분할 · SVG 목업 SSG (88kB)',
         impact: '번들 90.7% 경량화 · 렌더링 차단 해소'
       }
     },
@@ -55,25 +55,24 @@ export const projectsContent: ProjectsData = {
       contribution: '우체국 알뜰폰 공공데이터와 사용자의 통신 소비 패턴을 분석해 최적의 요금제를 진단·추천하고 가입 페이지까지 연결하는 모노레포 웹 서비스입니다.',
       highlights: [
         '투트랙 전략으로 정량 선별과 LLM 추천 사유를 분리해 비동기 렌더링, AI 장애 시에도 화면 레이아웃 유지',
-        '프롬프트에 Top 3 요금제 데이터만 전달하고 응답을 JSON 스키마로 고정해 LLM 환각 방지',
+        '프롬프트 입력 시 Top3 데이터를 입력하고 JSON 스키마 구조로 고정해 LLM 환각이 발생하지 않도록 방지',
         '우체국 공공데이터 API에 신청 URL 정보가 없어 Node.js 배치 크롤링으로 사용자가 바로 신청 페이지로 이동할 수 있게 구현',
         '공용 패키지 분리로 FE-BE 간 DTO를 동기화해 타입 불일치 오류를 컴파일 단계에서 방지',
         '잘못된 비회원 세션 ID로 인한 500 에러를 막기 위해, 요청 단계에서 UUID 형식을 검증해 400으로 걸러내도록 처리'
       ],
       metrics: [
-        { label: '정량 추천 응답 (Track 1)', value: '100ms 내외 즉시 렌더링' },
-        { label: 'LLM 추론 최적화 (Track 2)', value: 'Top 3 선별 주입 · JSON 고정' },
-        { label: '공공데이터 누락 보완', value: '가입 URL 일배치 크롤링 매칭' }
+        { label: '정량 추천 응답 시간', value: '100ms 내외 (TTFB 개선)' },
+        { label: '종합 테스트 커버리지', value: '92.1% (89개 전수 통과)' }
       ],
       troubleshooting: {
         problem: '외부 공공 API나 LLM 응답이 늦어지거나 실패하면 렌더링 과정에 병목이 발생해 화면 전체가 멈춘 것처럼 보임',
         cause: '외부 API와 LLM 호출이 끝날 때까지 기다리는 구조적 문제로 인해 응답 지연이 그대로 화면 로딩 지연으로 이어짐',
-        solution: 'BE에 10초 타임아웃 및 자동 재시도 횟수 제한 적용, FE에 스켈레톤 UI 도입 및 재시도 가능한 Fallback UI를 제작해 지연 시 대응'
+        solution: 'BE에 10초 타임아웃 및 자동 재시도 횟수 제한 적용, FE에 스켈레톤 UI를 도입 및 재시도 가능한 Fallback UI를 제작해 지연 시 대응'
       },
       optimizationImpact: {
-        before: '외부 API · LLM 지연 시 화면 멈춤',
-        after: '10초 타임아웃 · 스켈레톤 및 Fallback UI',
-        impact: '응답 지연 시 화면 멈춤 방지 및 재시도 동선 확보'
+        before: 'LLM 직렬 대기 3,500ms+',
+        after: '비동기 투트랙 100ms',
+        impact: '체감 지연 97% 단축'
       }
     },
     {
@@ -95,17 +94,17 @@ export const projectsContent: ProjectsData = {
         '새 탭 진입 시 로컬 캐시를 Redux 초기 상태에 적용하고 유효 시간을 30분으로 두어 스토리지 페칭 중의 스켈레톤 노출 시간을 최소화',
         'Supabase Edge Functions로 보안 프록시와 날씨 2차 폴백 구조를 만들어 API 키 노출과 기상청 API 장애에 대응',
         '거래 체결 시 자동 갱신으로 인한 웹소켓 중복 연결 요청을 최소화하기 위해 싱글톤 웹소켓(Pub/Sub) 및 300ms 배치 갱신 적용',
-        '위젯 내부를 스크롤할 때 바깥 캐러셀까지 함께 넘어가지 않도록 이벤트 버블링을 막아 영역별로 동작을 분리',
-        'chrome.identity 기반 자동 로그인과 여러 탭 간 로그인 상태 공유를 구현하고, 게스트 데이터의 자동 이전 지원'
+        '캐러셀 내부 기능 스크롤 시 바깥 캐러셀이 스크롤되는 문제를 해결하기 위해 이벤트 버블링을 차단, 영역별 독립 스크롤 조작감 확보',
+        'chrome.identity 기반 무팝업 자동 로그인과 여러 탭 간 로그인 상태 공유를 구현하고, 게스트 데이터의 자동 이전 지원'
       ],
       metrics: [
         { label: 'Lighthouse 성능', value: '67점 → 98점' },
         { label: 'FCP / LCP', value: '0.8초 / 1.0초' },
-        { label: '새 탭 초기 데이터 로딩', value: '30분 로컬 캐시 선적용 (스켈레톤 최소화)' }
+        { label: '테스트 통과율', value: '100% (120+ Tests)' }
       ],
       troubleshooting: {
-        problem: 'Next.js SSR 환경에서 Chrome Storage 하이드레이션 불일치 오류가 나고, 무거운 번들로 인해 Lighthouse 성능이 67점에 그침',
-        cause: '서버 렌더링 시점에는 브라우저의 Chrome Storage에 접근할 수 없고, 확장 프로그램에 불필요한 Next.js 번들과 외부 폰트를 불러와 초기 로딩이 지연됨',
+        problem: 'Next.js SSR 구조에서 Chrome Storage 하이드레이션 불일치 문제 발생 및 무거운 번들로 인해 Lighthouse 성능 측정에서 낮은 수치(67점) 기록',
+        cause: 'SSR 구조에서 Chrome Storage 접근 차단이 발생하고 확장 프로그램에서 불필요한 Next.js 번들 및 외부 폰트를 Import하는 구조로 초기 로딩이 지연됨',
         solution: '확장 프로그램 환경에 맞는 경량 Vite CSR 구조로 전환하고, 청크 분할과 핵심 리소스 프리로드를 적용해 성능 98점 기록'
       },
       optimizationImpact: {
@@ -165,7 +164,7 @@ export const projectsContent: ProjectsData = {
       contribution: '담당 범위 (5인 팀장 & FE 리드): 프로젝트 기획·WBS 일정 관리, 프론트-백엔드 API 규격 조율, 일별 지출 CRUD 및 캘린더·통계 핵심 UI 구현',
       highlights: [
         "전날 소비를 바로 확인할 수 있도록 7일 고정 달력 대신 일 단위 '롤링 데이트' 구조를 제안해 적용",
-        '긴 카테고리명이 캘린더 칸을 벗어나지 않도록 호버 시 슬라이드 애니메이션 적용',
+        '캘린더 영역을 초과한 카테고리 명이 캘린더 칸을 깨뜨리지 않게 호버 시 슬라이드 애니메이션 동작 UI를 적용해 개선',
         '랜딩 페이지에 금융 명언이 흐르는 가로 스크롤(Marquee) 텍스트 애니메이션 구현',
         'Zustand로 도메인별 상태를 분리해 일별 지출·저축 내역 CRUD와 통계 그래프를 연동'
       ],
@@ -175,7 +174,7 @@ export const projectsContent: ProjectsData = {
       ],
       troubleshooting: {
         problem: 'HTTPS 배포 환경에서 HTTP 기반 외부 금융 명언 API 연동 시 Mixed Content 차단 및 CORS 에러 발생',
-        cause: '외부 명언 서버가 HTTPS와 CORS를 지원하지 않아 브라우저 보안 정책에 의해 요청이 차단됨',
+        cause: '외부 API 서버가 HTTPS와 CORS를 지원하지 않는 API 의존성 문제로 인해 브라우저에서 요청을 차단',
         solution: '기존 HTTP 명언 API 대신 Gemini로 금융 명언을 직접 생성하도록 바꿔 Mixed Content·CORS 차단 문제를 해결'
       },
       optimizationImpact: {
