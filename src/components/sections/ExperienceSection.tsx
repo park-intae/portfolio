@@ -44,7 +44,7 @@ export const ExperienceSection: React.FC = () => {
           EXPERIENCE & TRAINING
         </h2>
         <p className="text-muted text-sm font-semibold">
-          실무 협업 경험과 개발자로서의 지속적인 성장 궤적입니다.
+          인턴십 실무 경험 및 개발 교육·학력 사항입니다.
         </p>
       </motion.div>
 

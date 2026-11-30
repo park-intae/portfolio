@@ -90,7 +90,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
           ABOUT ME
         </h2>
         <p className="text-muted text-sm font-semibold">
-          정량적 성과 지표와 핵심 엔지니어링 기술 스택
+          정량적 성과 지표와 핵심 엔지니어링
         </p>
       </motion.div>
 

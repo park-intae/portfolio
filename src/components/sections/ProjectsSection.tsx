@@ -106,7 +106,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
           PROJECTS
         </h2>
         <p className="text-muted text-sm font-semibold">
-          대표 프로젝트를 선택해 아키텍처 설계와 트러블슈팅, 최적화 성과를 확인해보세요.
+          프로젝트 제목 하단에서 구현된 웹페이지와 Github 내역, 상세 Notion 포트폴리오 링크를 확인할 수 있습니다
         </p>
       </motion.div>
 

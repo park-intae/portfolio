@@ -39,7 +39,7 @@ export const HeroSection: React.FC = () => {
 
         {/* Main Headline */}
         <motion.h1
-          className="font-ibm text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight mb-8 leading-tight"
+          className="font-ibm text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight mb-8 leading-snug break-keep"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}

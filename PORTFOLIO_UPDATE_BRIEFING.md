@@ -1,7 +1,7 @@
 # 포트폴리오 콘텐츠 업데이트 브리핑 (v3)
 
-> **기준 문서**: `C:\Users\pit19\OneDrive\바탕 화면\포트폴리오\compact\MAIN_Showcase_v3.md`  
-> **업데이트 일시**: 2026-11-28
+> **기준 문서**: `C:\Users\ParkIntae\Desktop\포트폴리오\compact\MAIN_Showcase_v3.md`  
+> **업데이트 일시**: 2026-11-30
 
 ---
 
@@ -11,6 +11,9 @@
 - `src/content/data/about.ts`
 - `src/content/data/projects.ts`
 - `src/content/data/experience.ts`
+- `src/components/sections/AboutSection.tsx`
+- `src/components/sections/ProjectsSection.tsx`
+- `src/components/sections/ExperienceSection.tsx`
 
 *(참고: `src/content/data/header.ts`의 연락처·GitHub·Notion 링크는 기존 내용이 기준 문서와 동일해 변경 없이 유지했습니다.)*
 
@@ -19,49 +22,55 @@
 ## 2. 섹션별 상세 변경 내역
 
 ### Hero (`src/content/data/hero.ts`)
-- **메인 타이틀**: `설계적 관점에서 UX의 병목을 해결하고, 구조적 검증으로 서비스 안정성을 확보합니다`
+- **메인 타이틀**: `화면 지연과 외부 장애를 프론트에서만 처리하지 않고, 백엔드에서도 함께 해결합니다`
 - **핵심 강점 4항목**:
-  1. 단일 화면에서 데이터(캘린더, 슬라이딩 패널, 차트 등) 탐색을 끝낼 수 있는 대시보드형 SPA 제작
-  2. 초기 렌더링 시간 단축을 위해 청크 분할, 비동기 CSS 로딩, 로컬 캐시 동기 주입으로 진입 지연과 스켈레톤 깜빡임을 최소화
-  3. 구조적 해결책(비동기 투 트랙 분리, 자체 크롤러, 다단계 폴백 구조 등)을 통해 AI 및 외부 API 장애로 인한 클라이언트 지연 해결
-  4. FE-BE 공용 타입 패키지로 런타임 에러를 차단하고, AI를 활용해 배포 단계에서 CI 검증을 수행
+  1. 캘린더·차트·슬라이딩 패널을 한 화면에 묶어 페이지 이동 없는 SPA 대시보드 설계
+  2. 청크 분할·지연 로딩과 로컬 캐시 선적용으로 초기 로딩 지연과 스켈레톤 노출 최소화
+  3. 느린 AI 추론은 정량 계산과 비동기로 분리하고, 외부 장애 시 대체 API·자체 엔진으로 전환
+  4. 모노레포 공용 타입으로 연동 오류를 잡고, 지침 기반 AI 역할 분담과 CI 테스트로 품질 관리
 
-### About Me (`src/content/data/about.ts`)
+### About Me (`src/content/data/about.ts`, `src/components/sections/AboutSection.tsx`)
+- **섹션 부제**: `정량적 성과 지표와 핵심 엔지니어링`
 - **상단 핵심 성과 지표 4종 (`metrics`)**:
-  - `크로스 디바이스` / `풀스택 대시보드 구현` — React SPA · Expo 모바일 앱 · NestJS · PostgreSQL 전 구간 구축
+  - `Full-Stack` / `크로스 디바이스 풀스택 대시보드 구현` — React SPA · Expo 모바일 앱 · NestJS · PostgreSQL 전 구간 구축
   - `-90.7%` / `번들 & 렌더링 최적화` — 청크 분할·비동기 CSS 적용 (947kB → 88kB, Lighthouse 99점)
-  - `< 100ms` / `외부 요소 지연 격리` — 정량·AI 투트랙 분리 및 다단계 폴백 (FCP 단축 · 외부 장애 격리)
-  - `80~92%` / `Test 커버리지 및 CI` — FE-BE 공용 타입(SSOT) 및 자동화 테스트 적용
+  - `< 100ms` / `초기 응답 및 장애 폴백` — 정량·AI 투트랙 분리 및 다단계 폴백 (FCP 단축 · 외부 장애 대응)
+  - `80~92%` / `지침 기반 AI 분업 & 테스트·CI` — 작업 지침으로 AI 역할을 분담하고 공용 타입(SSOT)·자동화 테스트로 검증
 - **Tech Stack (`techStackCategories`)**:
   - `AI & Architecture Strategy`를 `*Gemini API`, `*하네스 엔지니어링`, `*AI 오케스트레이션`, `Multi-stage Fallback`, `Two-Track Async Pattern`으로 재구성
   - 강조(`*`) 대상 조정: `Prisma`, `REST API`, `Docker & Docker Compose`, `GitHub Actions CI/CD` 강조 추가 / `TanStack Query`, `Turborepo (SSOT)` 강조 해제
 - **`SKILL_PROJECT_MAP`**:
-  - `하네스 엔지니어링`, `AI 오케스트레이션`, `Prisma`, `REST API` 매핑 추가
-  - 최신 수치(Lighthouse 99점, Boim 416개 / FE 211개, DoorFrame 120+) 반영
+  - `MAIN_Showcase_v3.md` 본문 표현과 일치하도록 각 기술별 실전 프로젝트 적용 설명 동기화
 
-### Projects (`src/content/data/projects.ts`)
+### Projects (`src/content/data/projects.ts`, `src/components/sections/ProjectsSection.tsx`)
+- **섹션 부제**: `프로젝트 제목 하단에서 구현된 웹페이지와 Github 내역, 상세 Notion 포트폴리오 링크를 확인할 수 있습니다`
 - **Boim**:
-  - 기간 `2026.02 - 2026.04`로 변경
-  - Lighthouse 성능 `99점 / 100점 만점`, 전사 테스트 `416개 전수 통과 (FE 211개)`로 업데이트
-  - 3열 SPA 레이아웃, 자동 로그인 분기(`localStorage`/`sessionStorage`), 모바일 뷰파인더 오토 스캐너 OCR, Gemini 장애 시 자체 계산 엔진 폴백, SVG 목업 SSG 트러블슈팅 반영
+  - 기간 `2026.02 - 2026.04`
+  - 지표: 메인 번들 경량화 `947kB → 88kB (-90.7%)`, Lighthouse 성능 / SEO `99점 / 100점 만점`, 증권 등록 자동화 `7개 수기 입력 → 1회 스캔`
+  - 핵심 성과 5항목 및 트러블슈팅(SVG 목업 SSG·6분할 청크 분할) 동기화
 - **YOGI**:
-  - 기간 `2026.01 - 2026.03`으로 변경
-  - Top3 기반 JSON 스키마 프롬프트 고정(환각 방지), Node.js 배치 크롤링, 공용 패키지 DTO 동기화, UUID 400 검증 및 10초 타임아웃·재시도·Fallback UI 트러블슈팅 반영
+  - 기간 `2026.01 - 2026.03`
+  - 지표: 정량 추천 응답 시간 `100ms 내외 (TTFB 개선)`, 종합 테스트 커버리지 `92.1% (89개 전수 통과)`
+  - 핵심 성과 5항목 및 트러블슈팅(10초 타임아웃·재시도 제한·스켈레톤/Fallback UI) 동기화
 - **DoorFrame**:
-  - 기간 `2025.10 - 2025.12`로 변경
-  - 테스트 통과율 `100% (120+ Tests)` 반영
-  - 로컬 캐시 Redux 초기 주입(30분), Supabase Edge Functions 보안 프록시·날씨 2차 폴백, 싱글톤 웹소켓(Pub/Sub)·300ms 배치 갱신, 캐러셀 이벤트 버블링 차단, `chrome.identity` 무팝업 자동 로그인 및 게스트 데이터 이전 반영
+  - 기간 `2025.10 - 2025.12`
+  - 지표: Lighthouse 성능 `67점 → 98점`, FCP / LCP `0.8초 / 1.0초`, 테스트 통과율 `100% (120+ Tests)`
+  - 핵심 성과 6항목 및 트러블슈팅(Vite CSR 전환·청크 분할·리소스 프리로드) 동기화
 - **SpellBook**:
-  - 3D 책장 넘김 애니메이션, 문서별 메타데이터·sitemap/robots 기반 SEO 100점, URL 쿼리 필터 유지, 확장자별(`.ts`, `.tsx`, `.js`) 다운로드 및 가림막 레이어 페이드아웃 트러블슈팅 반영
+  - 기간 `2026.03 - 2026.04`
+  - 지표: Lighthouse SEO `100점`, LCP 지표 `안정권 달성`
+  - 핵심 성과 4항목 및 트러블슈팅(가림막 레이어 & 페이드 아웃 타이밍 조절) 동기화
 - **SaveIT**:
-  - 기간 `2024.11 - 2024.12`로 변경
-  - 5인 팀장 & FE 리드 기여 범위(기획·WBS, API 규격 조율, 일별 지출 CRUD·캘린더·통계 UI) 및 롤링 데이트·호버 슬라이드·Marquee·Gemini 자체 명언 생성 전환 트러블슈팅 반영
+  - 기간 `2024.11 - 2024.12` · 팀 프로젝트 (5인) · 담당 역할: `팀장 & 프론트엔드 리드`
+  - 지표: 프로젝트 기여도 `팀장 (리딩 100%)`, 사용자 동선 편의성 `추가 클릭 없는 롤링 뷰`
+  - 핵심 성과 4항목 및 트러블슈팅(Gemini 자체 명언 생성 전환) 동기화
 - **Other Projects**:
-  - `Bookbook` (2023.11 - 2023.12), `Monaming` (2023.04) 2개 항목으로 정리
+  - `Bookbook` (2023.11 - 2023.12, 팀 프로젝트), `Monaming` (2023.04, 개인 프로젝트) 2개 항목 동기화
 
-### Experience & Training (`src/content/data/experience.ts`)
-- **포리스닥스코리아리미티드 (Crypto.com)**: 기간 `2025.08 - 2025.11`로 수정 및 업무 항목 3개로 정리
-- **광운대학교 경영학부 경영학과**: 두 번째 설명을 `마케팅 관점의 사용자 전환율 및 이탈 요인 분석 학습`으로 수정
+### Experience & Training (`src/content/data/experience.ts`, `src/components/sections/ExperienceSection.tsx`)
+- **섹션 부제**: `인턴십 실무 경험 및 개발 교육·학력 사항입니다.`
+- **포리스닥스코리아리미티드 (Crypto.com)**: 기간 `2025.08 - 2025.11` 및 주요 업무 3항목 반영
+- **Training**: 더인에듀, 멀티잇, (주)구름, 광운대학교 경영학부 경영학과 항목 및 세부 설명 동기화
 
 ---
 
