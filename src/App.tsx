@@ -12,7 +12,7 @@ export const App: React.FC = () => {
   const [selectedSkill, setSelectedSkill] = useState<string | null>(null);
 
   return (
-    <div className="min-h-screen flex flex-col selection:bg-point selection:text-white relative">
+    <div className="min-h-screen flex flex-col relative">
       {/* Background Ambient Particle Effects */}
       <BackgroundEffects />
 

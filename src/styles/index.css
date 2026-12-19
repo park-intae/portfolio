@@ -47,6 +47,12 @@
     outline: 2px solid var(--point-blue);
     outline-offset: 2px;
   }
+
+  /* Text Selection Highlight */
+  ::selection {
+    background-color: var(--point-blue);
+    color: #ffffff;
+  }
 }
 
 /* Font Family Utility Classes */
