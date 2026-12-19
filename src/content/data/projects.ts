@@ -17,26 +17,28 @@ export const projectsContent: ProjectsData = {
       teamType: 'solo',
       contribution: '흩어진 내 보험을 3열 SPA 캘린더 대시보드로 한눈에 관리하고, Gemini AI 보장 진단과 모바일 인앱 OCR 스캔 등록을 제공하는 크로스 플랫폼 서비스입니다.',
       highlights: [
-        '청크 6분할 및 비동기 CSS 로딩 파이프라인으로 메인 번들 90.7% 감축(947kB → 88kB) 및 Lighthouse 성능 99점 / 접근성·SEO 100점 달성',
+        'Vite 청크 분할과 지연 로딩·비동기 CSS 로딩으로 초기 로드 JS 54.7% 분리(메인 엔트리 947.85kB → 102.94kB, Fast 3G 전송 51.9% 단축) 및 Lighthouse 성능 96점 / 접근성·SEO 100점 달성',
+        '무효화 연동 30분 TTL 캐시와 동시 요청 병합 및 3단계 AI 폴백(최신 Gemini → 하위 모델 → 자체 규칙 엔진)으로 중복 실행 66.7% 방지 및 외부 API 호출 28.6% 절감',
         '좌측 네비게이션 · 중앙 월간 캘린더 및 차트 · 우측 슬라이딩 패널로 페이지 이동 없이 단일 화면에서 처리하는 반응형 3열 SPA 레이아웃 설계',
-        '자동 로그인 체크 여부에 따라 localStorage와 sessionStorage를 분기 저장해 공용 PC 보안과 개인 기기 편의성 양립',
-        '모바일 앱 실행 시 뷰파인더 오토 스캐너를 통해 보험 서류를 자동 인식하고, 데이터 입력 및 등록 절차를 간소화',
-        'Google Gemini AI 장애 시 자체 계산 엔진으로 자동 전환해 진단 파이프라인이 중단되지 않도록 설계'
+        '로그인 유지 체크 여부에 따라 localStorage와 sessionStorage를 분기 저장하고, 소셜 로그인 일회용 코드 교환·State 위변조 검증으로 인증 보안과 편의성 양립',
+        'Expo 문서 흔들림 감지 자동 촬영과 서버 OCR 정규식·날짜 범위 보정 및 워커 해제를 연결해 1회 스캔으로 7개 항목 자동 입력 구현',
+        '도메인 계산 규칙 순수 모듈 분리(윤년·말일 회귀 테스트 및 531개 단위·통합 테스트 CI 연동)와 KST 자정 500건 청크 페이징 알림 배치 구축'
       ],
       metrics: [
-        { label: '메인 번들 경량화', value: '947kB → 88kB (-90.7%)' },
-        { label: 'Lighthouse 성능 / SEO', value: '99점 / 100점 만점' },
-        { label: '증권 등록 자동화', value: '7개 수기 입력 → 1회 스캔' }
+        { label: '초기 JS 번들 분리', value: '54.7% 분리 (Fast 3G -51.9%)' },
+        { label: 'Lighthouse 성능 / SEO', value: '96점 / 100점 만점' },
+        { label: 'AI 중복 호출 방지', value: '66.7% 방지 (API -28.6%)' },
+        { label: '테스트 통과', value: '531개 (100% 통과)' }
       ],
       troubleshooting: {
-        problem: '초기 메인 번들에 차트와 진단 컴포넌트가 한꺼번에 묶여 있어 초기 진입이 느리고, CSS 렌더링이 456ms 차단됨',
-        cause: 'Recharts와 우측 패널 컴포넌트를 엔트리 파일에서 바로 불러오면서 첫 화면에 당장 필요 없는 코드까지 함께 다운로드함',
-        solution: '벤더를 6개로 나누고 차트·AI 리포트는 지연 로딩으로 분리, 랜딩 페이지에 SVG 목업 SSG로 렌더링 지연 최소화'
+        problem: '초기 메인 번들에 차트와 검증 모듈, 서브 패널이 한꺼번에 묶여 있어 초기 진입이 느리고, CSS 렌더링이 456ms 차단됨',
+        cause: 'Recharts(320kB)와 Zod(97kB), 우측 패널 컴포넌트를 엔트리 파일에서 바로 불러오면서 첫 화면에 당장 필요 없는 코드까지 함께 다운로드함',
+        solution: 'manualChunks 벤더 분할과 React.lazy 지연 로딩, 비동기 CSS 및 인라인 SVG 목업을 적용해 초기 JS 559.54kB를 분리하고 Lighthouse 성능 96점 달성'
       },
       optimizationImpact: {
-        before: '단일 번들 947kB (456ms 차단)',
-        after: '청크 분할 · SVG 목업 SSG (88kB)',
-        impact: '번들 90.7% 경량화 · 렌더링 차단 해소'
+        before: '단일 메인 번들 947.85kB (456ms 차단)',
+        after: '청크 분할 · 지연 로딩 · 비동기 CSS (초기 JS 464.08kB)',
+        impact: '초기 JS 54.7% 분리 · Fast 3G 51.9% 단축'
       }
     },
     {
@@ -45,7 +47,7 @@ export const projectsContent: ProjectsData = {
       subtitle: 'AI 기반 맞춤형 알뜰폰 요금제 진단 및 추천 서비스',
       description: '우체국 알뜰폰 공공데이터와 사용자의 통신 소비 패턴을 분석해 최적의 요금제를 진단·추천하고 가입 페이지까지 연결하는 모노레포 웹 서비스입니다.',
       detailedDescription: '우체국 알뜰폰 공공데이터와 사용자의 통신 소비 패턴을 분석해 최적의 요금제를 진단·추천하고 가입 페이지까지 연결하는 모노레포 웹 서비스입니다.',
-      tags: ['TypeScript', 'Next.js', 'React', 'Tailwind CSS', 'NestJS', 'PostgreSQL', 'Prisma', 'Turborepo', 'Gemini API', 'Vitest'],
+      tags: ['TypeScript', 'Next.js', 'React', 'Tailwind CSS', 'NestJS', 'PostgreSQL', 'Redis', 'Prisma', 'Turborepo', 'Gemini API', 'Vitest', 'k6'],
       imageUrl: './images/YOGI_1.webp',
       demoUrl: 'https://project-yogi-frontend.vercel.app/',
       githubUrl: 'https://github.com/park-intae/Project-YOGI',
@@ -54,25 +56,27 @@ export const projectsContent: ProjectsData = {
       teamType: 'solo',
       contribution: '우체국 알뜰폰 공공데이터와 사용자의 통신 소비 패턴을 분석해 최적의 요금제를 진단·추천하고 가입 페이지까지 연결하는 모노레포 웹 서비스입니다.',
       highlights: [
-        '투트랙 전략으로 정량 선별과 LLM 추천 사유를 분리해 비동기 렌더링, AI 장애 시에도 화면 레이아웃 유지',
-        '프롬프트 입력 시 Top3 데이터를 입력하고 JSON 스키마 구조로 고정해 LLM 환각이 발생하지 않도록 방지',
-        '우체국 공공데이터 API에 신청 URL 정보가 없어 Node.js 배치 크롤링으로 사용자가 바로 신청 페이지로 이동할 수 있게 구현',
-        '공용 패키지 분리로 FE-BE 간 DTO를 동기화해 타입 불일치 오류를 컴파일 단계에서 방지',
-        '잘못된 비회원 세션 ID로 인한 500 에러를 막기 위해, 요청 단계에서 UUID 형식을 검증해 400으로 걸러내도록 처리'
+        '투트랙 전략으로 정량 선별과 LLM 추천 사유를 비동기 분리해 초기 응답 100ms대를 달성하고, Top 3 핵심 필드만 전달·차순위 정량 분리로 호출당 토큰 64.8%(세션 80.1%) 절감',
+        '20개 시나리오 정량 Eval과 센티넬 전처리·JSON 스키마 고정·경량 모델 폴백으로 환각률 23.53% → 0.00% 및 평균 응답 지연 77.2% 개선(5.06s → 1.15s)',
+        'k6 50 VUs 부하 테스트 기반 단일 중첩 쿼리 통합·인덱스 추가·Redis 캐싱으로 조회 p95 64~68% 단축(전체 평균 응답 -42.0%, 에러율 0.00%)',
+        '우체국 공공데이터 API의 신청 URL 누락을 일배치 웹 크롤링으로 수집·매칭해 추천에서 가입 신청까지 동선 연결',
+        'Turborepo 공용 타입 패키지로 빌드 타임 스펙을 검증하고, UUID v4 검증과 외부 격리 CI·Docker 환경으로 배포 결함 방지'
       ],
       metrics: [
-        { label: '정량 추천 응답 시간', value: '100ms 내외 (TTFB 개선)' },
+        { label: '정량 추천 응답', value: '100ms 이내' },
+        { label: 'AI Eval (환각률 / 지연)', value: '0.00% / -77.2%' },
+        { label: 'k6 50 VUs 조회 p95', value: '64~68% 단축 (에러 0%)' },
         { label: '종합 테스트 커버리지', value: '92.1% (89개 전수 통과)' }
       ],
       troubleshooting: {
-        problem: '외부 공공 API나 LLM 응답이 늦어지거나 실패하면 렌더링 과정에 병목이 발생해 화면 전체가 멈춘 것처럼 보임',
-        cause: '외부 API와 LLM 호출이 끝날 때까지 기다리는 구조적 문제로 인해 응답 지연이 그대로 화면 로딩 지연으로 이어짐',
-        solution: 'BE에 10초 타임아웃 및 자동 재시도 횟수 제한 적용, FE에 스켈레톤 UI를 도입 및 재시도 가능한 Fallback UI를 제작해 지연 시 대응'
+        problem: '추천 사유 생성 시 평균 5.06초 지연과 환각률 23.53%가 발생하고, 50 VUs 동시 부하 시 순차 DB 왕복으로 조회 응답이 저하됨',
+        cause: '정량 선별과 무거운 LLM 응답을 단일 동기 요청으로 묶었고, DB 무제한 센티넬 값 노출·순차 4회 쿼리·인덱스 누락이 겹침',
+        solution: '정량/AI 비동기 분리, 센티넬 전처리 및 경량 모델 폴백(10초 타임아웃·지수 백오프), 단일 중첩 쿼리 통합 및 Redis 캐싱을 적용'
       },
       optimizationImpact: {
-        before: 'LLM 직렬 대기 3,500ms+',
-        after: '비동기 투트랙 100ms',
-        impact: '체감 지연 97% 단축'
+        before: 'LLM 직렬 대기 (5.06s, 환각 23.53%)',
+        after: '투트랙 비동기 (<100ms) + Eval·Redis 최적화',
+        impact: '초기 응답 100ms대 · 환각 0% · 토큰 -64.8% · p95 -64~68%'
       }
     },
     {
@@ -90,26 +94,26 @@ export const projectsContent: ProjectsData = {
       teamType: 'solo',
       contribution: '크롬 새 탭에서 날씨, AI 뉴스 요약, 실시간 코인·국내외 주식 시세, 일정을 한 화면에 모아 제공하는 개인화 대시보드 확장 프로그램입니다.',
       highlights: [
-        '확장 프로그램 환경에 맞춰 Vite CSR로 전환하고 번들을 경량화해 Lighthouse 98점(FCP 0.8s, LCP 1.0s) 달성',
-        '새 탭 진입 시 로컬 캐시를 Redux 초기 상태에 적용하고 유효 시간을 30분으로 두어 스토리지 페칭 중의 스켈레톤 노출 시간을 최소화',
-        'Supabase Edge Functions로 보안 프록시와 날씨 2차 폴백 구조를 만들어 API 키 노출과 기상청 API 장애에 대응',
-        '거래 체결 시 자동 갱신으로 인한 웹소켓 중복 연결 요청을 최소화하기 위해 싱글톤 웹소켓(Pub/Sub) 및 300ms 배치 갱신 적용',
-        '캐러셀 내부 기능 스크롤 시 바깥 캐러셀이 스크롤되는 문제를 해결하기 위해 이벤트 버블링을 차단, 영역별 독립 스크롤 조작감 확보',
-        'chrome.identity 기반 무팝업 자동 로그인과 여러 탭 간 로그인 상태 공유를 구현하고, 게스트 데이터의 자동 이전 지원'
+        '확장 프로그램 환경에 맞춰 Vite CSR로 전환하고 청크 분할·로컬 웹폰트를 적용해 Lighthouse 98점(FCP 0.8s, LCP 1.0s) 달성',
+        '새 탭 진입 시 로컬 캐시를 Redux 초기 상태에 동기 주입하고 30분 SWR 패턴을 적용해 2~3초 스켈레톤 대기 해소 및 즉각 렌더링 구현',
+        'Supabase Edge Functions 서버리스 보안 프록시와 인메모리 캐싱, 2.5초 타임아웃 대체 기상 API 전환 및 AI 3단계 폴백으로 외부 장애 대응',
+        '단일 공유 웹소켓 300ms 배치 갱신과 비활성 탭 폴링 중단으로 실시간 시세 렌더링 깜빡임 및 백그라운드 호출 부하 절감',
+        '데스크탑 해상도별 2열 레이아웃 분기와 내부 스크롤 휠 이벤트 버블링 차단으로 영역별 독립 스크롤 조작감 확보',
+        '비대화형 OIDC(chrome.identity)와 단일 탭 OAuth Lock, 익명 세션 분리 및 게스트 데이터 자동 이전으로 인증 충돌과 유실 방지'
       ],
       metrics: [
         { label: 'Lighthouse 성능', value: '67점 → 98점' },
         { label: 'FCP / LCP', value: '0.8초 / 1.0초' },
-        { label: '테스트 통과율', value: '100% (120+ Tests)' }
+        { label: '테스트 통과', value: '128개 (커버리지 81.55%)' }
       ],
       troubleshooting: {
-        problem: 'Next.js SSR 구조에서 Chrome Storage 하이드레이션 불일치 문제 발생 및 무거운 번들로 인해 Lighthouse 성능 측정에서 낮은 수치(67점) 기록',
-        cause: 'SSR 구조에서 Chrome Storage 접근 차단이 발생하고 확장 프로그램에서 불필요한 Next.js 번들 및 외부 폰트를 Import하는 구조로 초기 로딩이 지연됨',
-        solution: '확장 프로그램 환경에 맞는 경량 Vite CSR 구조로 전환하고, 청크 분할과 핵심 리소스 프리로드를 적용해 성능 98점 기록'
+        problem: 'Next.js SSR 구조에서 Chrome Storage 하이드레이션 오류가 발생하고 무거운 번들·외부 웹폰트 대기로 Lighthouse 성능 67점에 머무름',
+        cause: '확장 스토리지 접근과 맞지 않는 SSR 구조, 무거운 초기 번들과 외부 웹폰트 로드가 초기 렌더링을 지연시킴',
+        solution: '확장 환경에 맞는 Vite CSR 구조로 전환하고, 청크 분할과 로컬 웹폰트를 적용해 성능 98점 및 FCP 0.8s 달성'
       },
       optimizationImpact: {
         before: 'Next.js SSR (67점)',
-        after: 'Vite CSR & SWR 캐시 98점',
+        after: 'Vite CSR · 청크 분할 · 로컬 웹폰트 (98점)',
         impact: 'Lighthouse 67점 → 98점 (FCP 0.8s / LCP 1.0s)'
       }
     },

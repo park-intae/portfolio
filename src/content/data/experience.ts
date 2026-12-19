@@ -8,9 +8,9 @@ export const experienceContent: ExperienceData = {
       organization: '포리스닥스코리아리미티드 (Crypto.com)',
       period: '2025.08 - 2025.11',
       description: [
-        '사내 거래소 프로토타입(Crypto.mini.X)의 Vue 3 및 Tailwind CSS 기반 반응형 UI 컴포넌트 모듈화',
-        '회원가입 및 프로필 관리 페이지의 사용자 흐름 분석을 통한 UX 개선 및 폼 입력 유효성 검증 설계',
-        '백엔드 RESTful API 엔드포인트 설계 과정에 참여하여 프론트엔드 요구사항 기반 데이터 규격 협의'
+        '사내 거래소 프로토타입(Crypto.mini.X)의 로그인 및 개인 정보 대시보드 개발',
+        '크로스 도메인 인증 쿠키 누락 해결로 2FA 로그인 흐름 안정화: 프론트엔드와 인증 서버 도메인이 분리된 환경에서 인증 쿠키 포함 요청과 보호 라우트 세션 동기화를 적용해 2FA 이탈 방지',
+        '로그인·개인정보 UI 모듈화 및 API 응답 규격 조율: Vue 3 디자인 토큰 기반 UI 모듈화와 백엔드 API 응답 필드 규격 합의로 폼 검증 연동 오류 방지'
       ]
     }
   ],
