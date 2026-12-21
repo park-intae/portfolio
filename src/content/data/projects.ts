@@ -47,7 +47,7 @@ export const projectsContent: ProjectsData = {
       subtitle: 'AI 기반 맞춤형 알뜰폰 요금제 진단 및 추천 서비스',
       description: '우체국 알뜰폰 공공데이터와 사용자의 통신 소비 패턴을 분석해 최적의 요금제를 진단·추천하고 가입 페이지까지 연결하는 모노레포 웹 서비스입니다.',
       detailedDescription: '우체국 알뜰폰 공공데이터와 사용자의 통신 소비 패턴을 분석해 최적의 요금제를 진단·추천하고 가입 페이지까지 연결하는 모노레포 웹 서비스입니다.',
-      tags: ['TypeScript', 'Next.js', 'React', 'Tailwind CSS', 'NestJS', 'PostgreSQL', 'Redis', 'Prisma', 'Turborepo', 'Gemini API', 'Vitest', 'k6'],
+      tags: ['TypeScript', 'Next.js', 'React', 'Tailwind CSS', 'NestJS', 'PostgreSQL', 'Redis', 'Prisma', 'Turborepo', 'Gemini API', 'Vitest', 'Playwright', 'k6'],
       imageUrl: './images/YOGI_1.webp',
       demoUrl: 'https://project-yogi-frontend.vercel.app/',
       githubUrl: 'https://github.com/park-intae/Project-YOGI',
@@ -60,7 +60,8 @@ export const projectsContent: ProjectsData = {
         '20개 시나리오 정량 Eval과 센티넬 전처리·JSON 스키마 고정·경량 모델 폴백으로 환각률 23.53% → 0.00% 및 평균 응답 지연 77.2% 개선(5.06s → 1.15s)',
         'k6 50 VUs 부하 테스트 기반 단일 중첩 쿼리 통합·인덱스 추가·Redis 캐싱으로 조회 p95 64~68% 단축(전체 평균 응답 -42.0%, 에러율 0.00%)',
         '우체국 공공데이터 API의 신청 URL 누락을 일배치 웹 크롤링으로 수집·매칭해 추천에서 가입 신청까지 동선 연결',
-        'Turborepo 공용 타입 패키지로 빌드 타임 스펙을 검증하고, UUID v4 검증과 외부 격리 CI·Docker 환경으로 배포 결함 방지'
+        'Turborepo 공용 타입 패키지로 빌드 타임 스펙을 검증하고, UUID v4 검증과 외부 격리 CI·Docker 환경으로 배포 결함 방지',
+        'API 모킹 Playwright E2E(핵심·폴백 플로우)·@axe-core/playwright 접근성(위반 0건)·Docker Linux 시각 회귀 자동화를 CI(5.6초) 및 AGENTS.md QA 하네스에 연결'
       ],
       metrics: [
         { label: '정량 추천 응답', value: '100ms 이내' },
@@ -96,7 +97,7 @@ export const projectsContent: ProjectsData = {
       highlights: [
         '확장 프로그램 환경에 맞춰 Vite CSR로 전환하고 청크 분할·로컬 웹폰트를 적용해 Lighthouse 98점(FCP 0.8s, LCP 1.0s) 달성',
         '새 탭 진입 시 로컬 캐시를 Redux 초기 상태에 동기 주입하고 30분 SWR 패턴을 적용해 2~3초 스켈레톤 대기 해소 및 즉각 렌더링 구현',
-        'Supabase Edge Functions 서버리스 보안 프록시와 인메모리 캐싱, 2.5초 타임아웃 대체 기상 API 전환 및 AI 3단계 폴백으로 외부 장애 대응',
+        'Supabase Edge Functions 보안 프록시·인메모리 캐싱, 2.5초 타임아웃 대체 기상·클라이언트 역지오코딩 보완, AI 3단계 폴백 및 API 키 만료 Discord 알림으로 외부 장애 대응',
         '단일 공유 웹소켓 300ms 배치 갱신과 비활성 탭 폴링 중단으로 실시간 시세 렌더링 깜빡임 및 백그라운드 호출 부하 절감',
         '데스크탑 해상도별 2열 레이아웃 분기와 내부 스크롤 휠 이벤트 버블링 차단으로 영역별 독립 스크롤 조작감 확보',
         '비대화형 OIDC(chrome.identity)와 단일 탭 OAuth Lock, 익명 세션 분리 및 게스트 데이터 자동 이전으로 인증 충돌과 유실 방지'
